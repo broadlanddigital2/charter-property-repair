@@ -143,3 +143,15 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 .contact-map{position:relative}
 .reviews-consent{border:1px dashed #d4c6e0;border-radius:12px;background:#faf9fc}
 .foot .legal a[data-cookie-settings]{cursor:pointer}
+
+/* Customer portal: coming soon (stage 1) */
+.portal-soon{cursor:default;opacity:.85}
+.soon-tag{display:inline-block;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:20px;background:#eee5f5;color:#662d91;vertical-align:middle;margin-left:4px;line-height:1.2}
+.btn.portal-soon{pointer-events:none;gap:8px}
+.btn.portal-soon .soon-tag{background:#ffffff2b;color:#fff}
+.btn.secondary.portal-soon .soon-tag,.detail-final .btn.portal-soon .soon-tag{background:#eee5f5;color:#662d91}
+.foot .portal-soon{display:block;padding:4px 0;color:#e6ddec;font-size:.92rem}
+.foot .portal-soon .soon-tag{background:#ffffff1f;color:#fff}
+.mega-promo .portal-soon{font-size:.85rem;color:#fff;margin-top:auto}
+.mega-promo .soon-tag{background:#ffffff26;color:#fff}
+.detail-final .portal-soon,.process-panel .portal-soon{color:inherit}
