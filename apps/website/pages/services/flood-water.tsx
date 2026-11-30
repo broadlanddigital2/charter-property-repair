@@ -29,7 +29,7 @@ export default function FloodWater() {
       <Script id="menu" strategy="afterInteractive">
         {"const toggle=document.querySelector('.menu'),nav=document.getElementById('nav');function setMenu(open){toggle.setAttribute('aria-expanded',open);nav.classList.toggle('open',open)}toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')==='false'));document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus()}});"}
       </Script>
-      <Script src="/assets/header.js" strategy="afterInteractive" />
+      <Script src="/assets/header.js?v=2" strategy="afterInteractive" />
     </>
   );
 }
