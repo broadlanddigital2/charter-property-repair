@@ -28,7 +28,7 @@ export default function SitePage({ title, description, main, ld, current = "/ser
       <Script id="menu" strategy="afterInteractive">
         {MENU_JS}
       </Script>
-      <Script src="/assets/enquiry.js" strategy="afterInteractive" />
+      <Script src="/assets/enquiry.js?v=3" strategy="afterInteractive" />
       <Script src="/assets/header.js" strategy="afterInteractive" />
     </>
   );
