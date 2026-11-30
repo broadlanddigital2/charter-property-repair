@@ -121,3 +121,5 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
   .mega-link img{width:52px;height:35px}
   .mega-promo{margin-top:14px;padding:18px}
 }
+
+.legal-article{max-width:820px}.legal-article h2,.legal-article h3,.legal-article h4{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2;margin:34px 0 10px}.legal-article p,.legal-article li{line-height:1.75;color:#3d3644}.legal-article a{color:#662d91;text-underline-offset:3px;overflow-wrap:anywhere}

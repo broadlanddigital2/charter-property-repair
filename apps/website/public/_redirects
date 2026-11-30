@@ -1,2 +1,29 @@
+# Permanent (301) redirects from the previous charterpropertyrepairs.co.uk site
+# and old addresses, so every old link lands on a page of the new site.
+# (www.* -> bare domain and /?p=contact are handled in worker/index.js.)
+
+# Pages that exist on the new site (old addresses had no trailing slash)
+/services /services/ 301
+/contact /contact/ 301
+/privacy-policy /privacy-policy/ 301
+/terms-of-website-use /terms-of-website-use/ 301
+
+# Old pages without a direct equivalent yet
+/about-us / 301
+/about-us/ / 301
+/reviews/gateway/* / 301
+/reviews / 301
+/reviews/ / 301
+/reviews/* / 301
+/satisfaction-survey /contact/ 301
+/satisfaction-survey/ /contact/ 301
+/choices-form / 301
+/choices-form/ / 301
+/testimonials / 301
+/customer-forms / 301
+/default.aspx / 301
+/index.aspx / 301
+
+# Renamed service
 /services/track-trace /services/trace-access/ 301
 /services/track-trace/ /services/trace-access/ 301
