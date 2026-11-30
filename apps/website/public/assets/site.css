@@ -53,3 +53,27 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 
 .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}#form-status.form-ok{color:#1d7a46;font-weight:600}#form-status.form-error{color:#b3261e;font-weight:600}#enquiry-form button[disabled]{opacity:.7;cursor:wait}
 .enquiry-captcha{margin:18px 0 14px;min-height:65px}
+
+/* Mobile: swipeable rows instead of long stacks (≤650px). The next card peeks in to show there's more. */
+@media(max-width:650px){
+  .service-grid,.plan-grid,.before-after,.reviews .grid.three,.overview-grid{
+    display:flex;grid-template-columns:none;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    gap:14px;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scroll-padding-left:18px}
+  .service-grid::-webkit-scrollbar,.plan-grid::-webkit-scrollbar,.before-after::-webkit-scrollbar,
+  .reviews .grid.three::-webkit-scrollbar,.overview-grid::-webkit-scrollbar{display:none}
+  .service-grid>*,.plan-grid>*,.before-after>*,.reviews .grid.three>*{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .service-grid>[hidden]{display:none}
+  .service-card:hover,.service-card:focus-visible{transform:none}
+  .plan-grid>.plan-card{box-shadow:0 4px 14px #44235610}
+  .reviews .grid.three>.card{flex-basis:86%}
+  /* "At a glance" tiles become a row of individual cards */
+  .overview-grid{background:transparent;border:0;border-radius:0;box-shadow:none;overflow-y:hidden}
+  .overview-grid>.overview-item{flex:0 0 72%;scroll-snap-align:start;background:#fff;border:1px solid #e4dbea;border-radius:12px}
+  .overview-grid>.overview-item+.overview-item{border-left:1px solid #e4dbea;border-top:1px solid #e4dbea}
+  .repair-overview{padding:22px 0 14px}
+  /* Swipe hint under each row */
+  .service-grid::after,.plan-grid::after,.before-after::after,.overview-grid::after{content:'';flex:0 0 4px}
+  .swipe-hint{display:block}
+}
+.swipe-hint{display:none}
