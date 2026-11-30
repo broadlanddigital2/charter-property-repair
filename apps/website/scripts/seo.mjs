@@ -5,7 +5,7 @@ import path from "node:path";
 
 const out = path.join(process.cwd(), "out");
 const live = process.env.NEXT_PUBLIC_SITE_ENV === "production";
-const site = "https://www.charterpropertyrepairs.co.uk";
+const site = "https://charterpropertyrepairs.co.uk";
 
 const pages = [];
 const walk = (dir, rel = "") => {

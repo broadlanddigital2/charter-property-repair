@@ -38,6 +38,11 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build
+      - name: Check Cloudflare config (dry run)
+        if: matrix.app == 'website' && github.event_name == 'pull_request'
+        run: |
+          npx wrangler deploy --dry-run --outdir /tmp/wr-staging
+          npx wrangler deploy --dry-run --env production --outdir /tmp/wr-live
       - name: Deploy to Cloudflare Workers
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
