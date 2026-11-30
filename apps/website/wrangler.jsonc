@@ -22,8 +22,9 @@
     "production": {
       "name": "cpr-website",
       "routes": [
-        { "pattern": "charterpropertyrepairs.co.uk", "custom_domain": true }
-        // www is added back once its old DNS record is removed (the worker then 301s it to the bare domain)
+        { "pattern": "charterpropertyrepairs.co.uk", "custom_domain": true },
+        // www is served by the same worker, which 301s it to the bare domain
+        { "pattern": "www.charterpropertyrepairs.co.uk", "custom_domain": true }
       ]
     }
   }
