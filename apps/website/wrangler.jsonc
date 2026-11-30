@@ -12,5 +12,15 @@
   "routes": [
     { "pattern": "charter-staging.broadlanddigital.co.uk", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Live site: built with NEXT_PUBLIC_SITE_ENV=production, deployed with `wrangler deploy --env production`.
+  "env": {
+    "production": {
+      "name": "cpr-website",
+      "routes": [
+        { "pattern": "www.charterpropertyrepairs.co.uk", "custom_domain": true },
+        { "pattern": "charterpropertyrepairs.co.uk", "custom_domain": true }
+      ]
+    }
+  }
 }

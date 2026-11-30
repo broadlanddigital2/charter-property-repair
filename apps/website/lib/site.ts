@@ -14,3 +14,9 @@ export function withPortalLinks(html: string): string {
 
 export const FONT_URL =
   "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap";
+
+// Live vs staging build (set NEXT_PUBLIC_SITE_ENV=production for www.charterpropertyrepairs.co.uk).
+export const IS_PRODUCTION = process.env.NEXT_PUBLIC_SITE_ENV === "production";
+export const SITE_URL = "https://www.charterpropertyrepairs.co.uk";
+export const ROBOTS = IS_PRODUCTION ? "index,follow" : "noindex,nofollow";
+export const TRUSTPILOT_REVIEW_URL = "https://www.trustpilot.com/evaluate/www.charterpropertyrepairs.co.uk";

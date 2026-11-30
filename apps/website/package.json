@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "deploy": "next build && wrangler deploy"
+    "deploy": "next build && wrangler deploy",
+    "postbuild": "node scripts/seo.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

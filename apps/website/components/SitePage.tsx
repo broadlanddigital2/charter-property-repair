@@ -3,7 +3,7 @@ import Script from "next/script";
 import ReviewsBlock from "./ReviewsBlock";
 import { HEADER, FOOTER } from "../lib/chrome";
 import { ACCREDITATIONS } from "../lib/accreditations";
-import { FONT_URL, withPortalLinks } from "../lib/site";
+import { FONT_URL, ROBOTS, withPortalLinks } from "../lib/site";
 
 type Props = { title: string; description: string; main: string; ld?: string; current?: string };
 
@@ -18,7 +18,7 @@ export default function SitePage({ title, description, main, ld, current = "/ser
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="robots" content="noindex,nofollow" />
+        <meta name="robots" content={ROBOTS} />
         <link href={FONT_URL} rel="stylesheet" />
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
       </Head>

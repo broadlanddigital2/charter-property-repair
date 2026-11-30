@@ -4,7 +4,7 @@ import ReviewsBlock from "../../components/ReviewsBlock";
 import { HEADER, FOOTER } from "../../lib/chrome";
 import { ACCREDITATIONS } from "../../lib/accreditations";
 import { MAIN, FAQ_LD } from "../../lib/services/flood-water";
-import { FONT_URL, withPortalLinks } from "../../lib/site";
+import { FONT_URL, ROBOTS, withPortalLinks } from "../../lib/site";
 
 const header = HEADER.replace('<a href="/services">', '<a href="/services" aria-current="page">');
 const top = withPortalLinks(header + MAIN);
@@ -19,7 +19,7 @@ export default function FloodWater() {
           name="description"
           content="Flood and water damage repairs in Norfolk and Norwich. Explore the repair process and contact Charter about your insurance reinstatement."
         />
-        <meta name="robots" content="noindex,nofollow" />
+        <meta name="robots" content={ROBOTS} />
         <link href={FONT_URL} rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_LD }} />
       </Head>
