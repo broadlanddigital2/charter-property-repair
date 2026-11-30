@@ -33,7 +33,8 @@
       form.reset();
       say('Thank you, your enquiry has been sent. The Charter team will be in touch soon.', true);
     } catch (err) {
-      say((err && err.message ? err.message : 'We couldn’t send your enquiry.') + ' You can also call 01603 944 080 or email mail@charterpropertyrepairs.co.uk.', false);
+      const msg = err && err.message ? err.message : 'We couldn’t send your enquiry.';
+      say(msg.includes('01603') ? msg : msg + ' You can also call 01603 944 080 or email mail@charterpropertyrepairs.co.uk.', false);
     } finally {
       button.disabled = false; button.textContent = label;
       if (window.turnstile && widget !== null) window.turnstile.reset(widget);
