@@ -4,9 +4,8 @@
   if (!form || form.dataset.bound) return;
   form.dataset.bound = '1';
   const ENDPOINT = 'https://gnnabvwdlpsxmdgvthpi.supabase.co/functions/v1/send-enquiry';
-  // Cloudflare Turnstile captcha. Replace with the real site key for the website's domains;
-  // until then Cloudflare's test key (always passes, shows a "testing" note) is used.
-  const TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+  // Cloudflare Turnstile captcha (widget: "Charter website enquiry form").
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAGZTz3cL_FL0xydm';
   const holder = document.createElement('div');
   holder.className = 'enquiry-captcha';
   form.querySelector('button[type=submit]').before(holder);

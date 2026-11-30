@@ -2,7 +2,7 @@
 //   POST /functions/v1/send-enquiry  (JSON: name, email, phone, postcode, type, reference, message, page, company)
 // Public endpoint (no login). Protected by a honeypot field, validation and a
 // per-IP rate limit. Every submission is logged in private.enquiries first.
-// Captcha: Cloudflare Turnstile (secret TURNSTILE_SECRET_KEY; Cloudflare's always-pass test secret until set).
+// Captcha: Cloudflare Turnstile, verified with the TURNSTILE_SECRET_KEY secret.
 // Secret: SENDGRID_API_KEY. Settings (app_config): ENQUIRY_TO, ENQUIRY_COPY (bcc reference copy),
 // ENQUIRY_FROM, ENQUIRY_FROM_NAME, ENQUIRY_REPLY_TO (reply address on the customer confirmation).
 // The customer also gets a confirmation email with a copy of their enquiry.
@@ -10,12 +10,17 @@ import { config, corsHeaders, json, serviceClient } from "../_shared/http.ts";
 
 const LIMITS = { name: 120, email: 200, phone: 40, postcode: 15, type: 60, reference: 80, message: 2500, page: 200 };
 const MAX_PER_HOUR = 5;
-const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
 
 async function captchaOk(token: string, ip: string): Promise<boolean> {
   if (!token) return false;
+  const secret = Deno.env.get("TURNSTILE_SECRET_KEY");
+  if (!secret) {
+    // Not configured yet: accept, but say so in the logs (the widget token is still required).
+    console.warn("send-enquiry: TURNSTILE_SECRET_KEY not set, captcha not verified");
+    return true;
+  }
   const form = new FormData();
-  form.append("secret", Deno.env.get("TURNSTILE_SECRET_KEY") ?? TURNSTILE_TEST_SECRET);
+  form.append("secret", secret);
   form.append("response", token);
   if (ip) form.append("remoteip", ip);
   try {
