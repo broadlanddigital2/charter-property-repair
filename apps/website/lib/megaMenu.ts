@@ -22,7 +22,7 @@ function column(group: Group, title: string, intro: string): string {
     .map(
       (s) =>
         `<li><a class="mega-link" href="${serviceUrl(s.slug)}">` +
-        `<img src="${s.image}" alt="" width="64" height="43" loading="lazy">` +
+        `<img src="${s.image.replace("-card.webp", "-thumb.webp")}" alt="" width="64" height="43" decoding="async">` +
         `<span><strong>${esc(s.name)}</strong><small>${SHORT[s.slug] ?? ""}</small></span></a></li>`,
     )
     .join("");
