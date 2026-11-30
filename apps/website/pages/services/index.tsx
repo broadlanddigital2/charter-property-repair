@@ -8,7 +8,7 @@ const MAIN =
   `<main id="main">` +
   `<section class="detail-hero"><img src="/assets/svc/services-hero.webp" alt="Charter team arriving at a Norfolk flint and brick home"><div class="wrap">` +
   `<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / Services</nav>` +
-  `<p class="eyebrow">Our services · Norfolk &amp; Norwich</p><h1>Insurance repairs &amp;<br>property maintenance</h1>` +
+  `<p class="eyebrow">Our services · Norfolk &amp; Norwich</p><h1>Insurance repairs<br>&amp;&nbsp;property maintenance</h1>` +
   `<p>Reinstatement after insured damage for homeowners and businesses, and maintenance for housing associations across East Anglia, all from one team.</p>` +
   `<div class="actions"><a class="btn" href="tel:01603944080">Call 01603 944 080</a><a class="btn secondary" href="/contact#enquiry-form">Send an enquiry ↗</a></div>` +
   `<div class="detail-trust">✓ One point of contact <span>✓ Directly employed trades</span><span>✓ Insurance approved</span></div><p class="hero-note">Images on this page are illustrations, not photographs of Charter jobs.</p></div></section>` +
