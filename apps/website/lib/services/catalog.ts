@@ -19,7 +19,7 @@ export const SERVICES: ServiceCard[] = [
     summary: "Repair and reinstatement for homes and business premises following fire or smoke damage." },
   { slug: "flood-water", name: "Flood & water damage", group: "insurance", image: "/assets/svc/flood-water-card.webp",
     summary: "Restoring interiors and building fabric affected by flooding, leaks and water ingress." },
-  { slug: "track-trace", name: "Track & trace", group: "insurance", image: "/assets/svc/track-trace-card.webp",
+  { slug: "trace-access", name: "Trace & access", group: "insurance", image: "/assets/svc/trace-access-card.webp",
     summary: "Locating hidden leaks and their source with minimal disruption, then making good the damage." },
   { slug: "storm-wind", name: "Storm & wind damage", group: "insurance", image: "/assets/svc/storm-wind-card.webp",
     summary: "Coordinated building repairs following damage caused by storms and high winds." },
