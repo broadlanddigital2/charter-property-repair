@@ -109,7 +109,7 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
   .nav-mega:hover .mega-panel,.nav-mega:focus-within .mega-panel,.nav-mega.open .mega-panel{display:grid}
   .nav-mega:hover .mega-toggle svg,.nav-mega:focus-within .mega-toggle svg{transform:rotate(180deg)}
 }
-@media(min-width:851px) and (max-width:1100px){.mega-panel{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.mega-promo{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 20px}.mega-portal{margin:0}.mega-insurance .mega-list{grid-template-columns:1fr}}
+@media(min-width:851px) and (max-width:1100px){.mega-panel{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.mega-promo{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 20px}.mega-portal{margin:0}.mega-panel{padding:20px}.mega-link{padding:7px 8px}}
 @media(max-width:850px){
   .nav nav.open{max-height:calc(100dvh - 110px);overflow-y:auto}
   .nav-mega{display:grid;grid-template-columns:1fr auto;align-items:center}
