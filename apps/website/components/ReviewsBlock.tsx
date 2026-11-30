@@ -1,14 +1,17 @@
 import Script from "next/script";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Trustpilot (Micro Review Count + Review Collector) and the My Local Business review
 // carousel, shown on every page above the accreditations / footer.
+// These set third-party cookies, so they only load after "Accept all" in the cookie box.
 const TP_BUSINESS = "643e2b596e11ee74b0506a6d";
 const TP_URL = "https://www.trustpilot.com/review/www.charterpropertyrepairs.co.uk";
+const CONSENT_KEY = "cpr-cookie-consent";
 
 declare global {
   interface Window {
     Trustpilot?: { loadFromElement: (el: Element, forceReload?: boolean) => void };
+    cprSetConsent?: (v: string) => void;
   }
 }
 
@@ -16,10 +19,27 @@ function loadTrustpilot() {
   document.querySelectorAll(".trustpilot-widget").forEach((el) => window.Trustpilot?.loadFromElement(el, true));
 }
 
+function hasConsent(): boolean {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === "all";
+  } catch {
+    return false;
+  }
+}
+
 export default function ReviewsBlock() {
   const carousel = useRef<HTMLDivElement>(null);
+  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
+    setAllowed(hasConsent());
+    const onConsent = (e: Event) => setAllowed((e as CustomEvent).detail === "all");
+    window.addEventListener("cpr-consent", onConsent);
+    return () => window.removeEventListener("cpr-consent", onConsent);
+  }, []);
+
+  useEffect(() => {
+    if (!allowed) return;
     // The carousel script renders where it is placed, so insert it into its container.
     const host = carousel.current;
     if (!host || host.querySelector("script")) return;
@@ -30,9 +50,8 @@ export default function ReviewsBlock() {
     s.setAttribute("data-business-id", "69f9ccc577343c46cec333fe");
     s.setAttribute("data-location-id", "69f9cd0c77343c46cec33401");
     host.appendChild(s);
-    // Trustpilot already loaded (client-side navigation): render this page's widgets.
     if (window.Trustpilot) loadTrustpilot();
-  }, []);
+  }, [allowed]);
 
   return (
     <section className="reviews-block" aria-labelledby="reviews-block-title">
@@ -50,10 +69,19 @@ export default function ReviewsBlock() {
           data-style-alignment="center"
         >
           <a href={TP_URL} target="_blank" rel="noopener">
-            Trustpilot
+            Read our reviews on Trustpilot
           </a>
         </div>
-        <div className="reviews-block-carousel" ref={carousel} />
+        <div className="reviews-block-carousel" ref={carousel}>
+          {!allowed && (
+            <div className="consent-placeholder reviews-consent">
+              <p>Our latest Google and Trustpilot reviews appear here. They’re provided by third parties that set their own cookies.</p>
+              <button type="button" className="btn secondary" onClick={() => window.cprSetConsent?.("all")}>
+                Accept cookies to show reviews
+              </button>
+            </div>
+          )}
+        </div>
         <div className="reviews-block-collector">
           <p>Had work done by Charter? We’d love to hear how it went.</p>
           <div
@@ -64,18 +92,21 @@ export default function ReviewsBlock() {
             data-style-height="52px"
             data-style-width="100%"
           >
-            <a href={TP_URL} target="_blank" rel="noopener">
-              Trustpilot
+            <a href="https://www.trustpilot.com/evaluate/www.charterpropertyrepairs.co.uk" target="_blank" rel="noopener">
+              Review us on Trustpilot
             </a>
           </div>
         </div>
       </div>
-      <Script
-        id="trustpilot-bootstrap"
-        src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
-        strategy="afterInteractive"
-        onLoad={loadTrustpilot}
-      />
+      {allowed && (
+        <Script
+          id="trustpilot-bootstrap"
+          src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+          strategy="afterInteractive"
+          onLoad={loadTrustpilot}
+          onReady={loadTrustpilot}
+        />
+      )}
     </section>
   );
 }
