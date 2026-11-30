@@ -155,3 +155,5 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 .mega-promo .portal-soon{font-size:.85rem;color:#fff;margin-top:auto}
 .mega-promo .soon-tag{background:#ffffff26;color:#fff}
 .detail-final .portal-soon,.process-panel .portal-soon{color:inherit}
+
+.sitemap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}.sitemap-col h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:14px;color:#662d91}.sitemap-col ul{list-style:none;padding:0;margin:0}.sitemap-col li{padding:7px 0;border-bottom:1px solid #efe9f3}.sitemap-col a{text-decoration:none;font-weight:600}.sitemap-col a:hover{text-decoration:underline;text-underline-offset:4px}.sitemap-col .portal-soon{font-weight:600}@media(max-width:900px){.sitemap-grid{grid-template-columns:1fr 1fr}}@media(max-width:570px){.sitemap-grid{grid-template-columns:1fr;gap:24px}}
