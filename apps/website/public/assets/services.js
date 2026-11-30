@@ -10,13 +10,14 @@ document.querySelectorAll('.service-browser').forEach(browser => {
 
   function render() {
     const matches = cards.filter(card => category === 'all' || card.dataset.category === category);
-    const visible = expanded ? matches : matches.slice(0, 6);
+    const swipe = window.matchMedia('(max-width: 650px)').matches; // phones: all cards in one swipe row
+    const visible = expanded || swipe ? matches : matches.slice(0, 6);
     cards.forEach(card => { card.hidden = !visible.includes(card); });
     filters.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.filter === category));
     });
-    count.textContent = 'Showing ' + visible.length + ' of ' + matches.length + ' services';
-    more.hidden = matches.length <= 6;
+    count.textContent = swipe ? matches.length + ' services · swipe to see them all' : 'Showing ' + visible.length + ' of ' + matches.length + ' services';
+    more.hidden = swipe || matches.length <= 6;
     more.textContent = expanded ? 'Show fewer services ↑' : 'Show all ' + matches.length + ' services ↓';
     more.setAttribute('aria-expanded', String(expanded));
   }
