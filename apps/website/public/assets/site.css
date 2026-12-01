@@ -157,3 +157,18 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 .detail-final .portal-soon,.process-panel .portal-soon{color:inherit}
 
 .sitemap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}.sitemap-col h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:14px;color:#662d91}.sitemap-col ul{list-style:none;padding:0;margin:0}.sitemap-col li{padding:7px 0;border-bottom:1px solid #efe9f3}.sitemap-col a{text-decoration:none;font-weight:600}.sitemap-col a:hover{text-decoration:underline;text-underline-offset:4px}.sitemap-col .portal-soon{font-weight:600}@media(max-width:900px){.sitemap-grid{grid-template-columns:1fr 1fr}}@media(max-width:570px){.sitemap-grid{grid-template-columns:1fr;gap:24px}}
+
+/* Homepage purple reviews band with live reviews inset */
+.reviews-live .tp-rating{flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.reviews-live .tp-rating .trustpilot-widget{width:100%;min-height:24px}
+.reviews-live .tp-rating .trustpilot-widget>a{color:#fff;font-weight:600}
+.reviews-live .tp-rating p{color:#f2e8f8;font-size:.9rem;margin:0}
+.reviews-live-panel{background:#fff;border-radius:18px;padding:26px 22px 18px;box-shadow:0 18px 40px #2d103640;color:#29232f;overflow-x:clip}
+.reviews-live-carousel{min-height:160px}
+.reviews-live .reviews-consent{border:0;background:transparent;color:#625c68}
+.reviews-live-foot{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reviews-live-foot p{margin:0;color:#f2e8f8;font-weight:600}
+.reviews-live-collector{flex:0 0 260px;min-height:52px}
+.reviews-live-all{color:#fff;font-weight:600;text-underline-offset:6px}
+@media(max-width:850px){.reviews-live .tp-rating{align-items:flex-start;text-align:left}.reviews-live .tp-rating .trustpilot-widget{max-width:320px}}
+@media(max-width:570px){.reviews-live-panel{padding:18px 12px 12px;border-radius:14px}.reviews-live-foot{flex-direction:column;align-items:flex-start}.reviews-live-collector{flex-basis:auto;width:100%}}

@@ -27,7 +27,9 @@ function hasConsent(): boolean {
   }
 }
 
-export default function ReviewsBlock() {
+type Props = { variant?: "default" | "home" };
+
+export default function ReviewsBlock({ variant = "default" }: Props) {
   const carousel = useRef<HTMLDivElement>(null);
   const [allowed, setAllowed] = useState(false);
 
@@ -53,6 +55,86 @@ export default function ReviewsBlock() {
     if (window.Trustpilot) loadTrustpilot();
   }, [allowed]);
 
+  const carouselEl = (
+    <div className={variant === "home" ? "reviews-block-carousel reviews-live-carousel" : "reviews-block-carousel"} ref={carousel}>
+      {!allowed && (
+        <div className="consent-placeholder reviews-consent">
+          <p>Our latest Google and Trustpilot reviews appear here. They’re provided by third parties that set their own cookies.</p>
+          <button type="button" className="btn secondary" onClick={() => window.cprSetConsent?.("all")}>
+            Accept cookies to show reviews
+          </button>
+        </div>
+      )}
+    </div>
+  );
+  const tpScript = allowed && (
+    <Script
+      id="trustpilot-bootstrap"
+      src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+      strategy="afterInteractive"
+      onLoad={loadTrustpilot}
+      onReady={loadTrustpilot}
+    />
+  );
+
+  if (variant === "home") {
+    // Homepage: the purple "Care you can count on" band with the live reviews inset.
+    return (
+      <section className="section reviews reviews-live" aria-labelledby="home-reviews-title">
+        <div className="wrap">
+          <div className="intro">
+            <div>
+              <p className="eyebrow">Customer reviews</p>
+              <h2 id="home-reviews-title">
+                Care you can
+                <br />
+                count on.
+              </h2>
+            </div>
+            <div className="rating tp-rating">
+              <div
+                className="trustpilot-widget"
+                data-locale="en-US"
+                data-template-id="5419b6a8b0d04a076446a9ad"
+                data-businessunit-id={TP_BUSINESS}
+                data-style-height="24px"
+                data-style-width="100%"
+                data-min-review-count="0"
+                data-style-alignment="right"
+                data-theme="dark"
+              >
+                <a href={TP_URL} target="_blank" rel="noopener">
+                  Read our reviews on Trustpilot
+                </a>
+              </div>
+              <p>Verified reviews from our customers on Trustpilot and Google.</p>
+            </div>
+          </div>
+          <div className="reviews-live-panel">{carouselEl}</div>
+          <div className="reviews-live-foot">
+            <p>Had work done by Charter? We’d love to hear how it went.</p>
+            <div
+              className="trustpilot-widget reviews-live-collector"
+              data-locale="en-US"
+              data-template-id="56278e9abfbbba0bdcd568bc"
+              data-businessunit-id={TP_BUSINESS}
+              data-style-height="52px"
+              data-style-width="100%"
+            >
+              <a href="https://www.trustpilot.com/evaluate/www.charterpropertyrepairs.co.uk" target="_blank" rel="noopener">
+                Review us on Trustpilot
+              </a>
+            </div>
+            <a className="reviews-live-all" href={TP_URL} target="_blank" rel="noopener">
+              Read all reviews on Trustpilot ↗
+            </a>
+          </div>
+        </div>
+        {tpScript}
+      </section>
+    );
+  }
+
   return (
     <section className="reviews-block" aria-labelledby="reviews-block-title">
       <div className="wrap">
@@ -72,16 +154,7 @@ export default function ReviewsBlock() {
             Read our reviews on Trustpilot
           </a>
         </div>
-        <div className="reviews-block-carousel" ref={carousel}>
-          {!allowed && (
-            <div className="consent-placeholder reviews-consent">
-              <p>Our latest Google and Trustpilot reviews appear here. They’re provided by third parties that set their own cookies.</p>
-              <button type="button" className="btn secondary" onClick={() => window.cprSetConsent?.("all")}>
-                Accept cookies to show reviews
-              </button>
-            </div>
-          )}
-        </div>
+        {carouselEl}
         <div className="reviews-block-collector">
           <p>Had work done by Charter? We’d love to hear how it went.</p>
           <div
@@ -98,15 +171,7 @@ export default function ReviewsBlock() {
           </div>
         </div>
       </div>
-      {allowed && (
-        <Script
-          id="trustpilot-bootstrap"
-          src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
-          strategy="afterInteractive"
-          onLoad={loadTrustpilot}
-          onReady={loadTrustpilot}
-        />
-      )}
+      {tpScript}
     </section>
   );
 }
