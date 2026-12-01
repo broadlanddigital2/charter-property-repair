@@ -8,7 +8,7 @@
 // The customer also gets a confirmation email with a copy of their enquiry.
 import { config, corsHeaders, json, serviceClient } from "../_shared/http.ts";
 
-const LIMITS = { name: 120, email: 200, phone: 40, postcode: 15, type: 60, reference: 80, message: 2500, page: 200 };
+const LIMITS = { name: 120, email: 200, phone: 40, postcode: 15, address: 300, type: 60, reference: 80, message: 2500, page: 200 };
 const MAX_PER_HOUR = 5;
 
 async function captchaOk(token: string, ip: string): Promise<boolean> {
@@ -59,6 +59,7 @@ Deno.serve(async (req) => {
     email: clean(body.email, LIMITS.email).toLowerCase(),
     phone: clean(body.phone, LIMITS.phone),
     postcode: clean(body.postcode, LIMITS.postcode).toUpperCase(),
+    address: clean(body.address, LIMITS.address),
     type: clean(body.type, LIMITS.type) || "General enquiry",
     reference: clean(body.reference, LIMITS.reference),
     message: clean(body.message, LIMITS.message),
@@ -77,6 +78,7 @@ Deno.serve(async (req) => {
   const { data: id, error: insErr } = await admin.rpc("enquiry_log", {
     p_name: f.name, p_email: f.email, p_phone: f.phone, p_postcode: f.postcode, p_type: f.type,
     p_reference: f.reference, p_message: f.message, p_page: f.page, p_ip_hash: ipHash, p_max_per_hour: MAX_PER_HOUR,
+    p_address: f.address,
   });
   if (insErr) return json({ detail: "We couldn't send your enquiry. Please call 01603 944 080." }, 500);
   if (!id) return json({ detail: "Too many enquiries from this connection. Please call 01603 944 080." }, 429);
@@ -89,7 +91,7 @@ Deno.serve(async (req) => {
   const replyTo = (await config(admin, "ENQUIRY_REPLY_TO")) ?? "mail@charterpropertyrepairs.co.uk";
 
   const rows: [string, string][] = [
-    ["Name", f.name], ["Email", f.email], ["Phone", f.phone], ["Postcode", f.postcode],
+    ["Name", f.name], ["Email", f.email], ["Phone", f.phone], ["Property address", f.address], ["Postcode", f.postcode],
     ["Enquiry type", f.type], ["Claim / job reference", f.reference],
   ];
   const filled = rows.filter(([, v]) => v);
