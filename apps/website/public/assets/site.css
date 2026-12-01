@@ -172,3 +172,12 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 .reviews-live-all{color:#fff;font-weight:600;text-underline-offset:6px}
 @media(max-width:850px){.reviews-live .tp-rating{align-items:flex-start;text-align:left}.reviews-live .tp-rating .trustpilot-widget{max-width:320px}}
 @media(max-width:570px){.reviews-live-panel{padding:18px 12px 12px;border-radius:14px}.reviews-live-foot{flex-direction:column;align-items:flex-start}.reviews-live-collector{flex-basis:auto;width:100%}}
+
+/* Enquiry form postcode lookup */
+.postcode-field label{font-weight:700}
+.postcode-row{display:flex;gap:8px;margin-top:7px}
+.postcode-row input{flex:1;min-width:0;margin-top:0!important}
+.postcode-row .btn{white-space:nowrap;padding:11px 14px;font-size:.85rem;cursor:pointer;font-family:inherit;color:#662d91;border-color:#b9acc4}
+.postcode-row .btn:hover{background:#f4f0f7}
+.postcode-row .btn[disabled]{opacity:.7;cursor:wait}
+.address-pick[hidden]{display:none}
