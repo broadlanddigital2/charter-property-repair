@@ -53,6 +53,25 @@ export default function ReviewsBlock({ variant = "default" }: Props) {
     s.setAttribute("data-location-id", "69f9cd0c77343c46cec33401");
     host.appendChild(s);
     if (window.Trustpilot) loadTrustpilot();
+
+    // The carousel injects its own Review structured data with an itemReviewed type Google
+    // rejects ("Invalid object type for field 'itemReviewed'"). Strip any JSON-LD it adds;
+    // our own structured data (business details, FAQs) is server-rendered and untouched.
+    const strip = (root: ParentNode) =>
+      root.querySelectorAll?.('script[type="application/ld+json"]').forEach((el) => {
+        if (/itemReviewed|"Review"|AggregateRating/.test(el.textContent || "")) el.remove();
+      });
+    strip(document);
+    const obs = new MutationObserver((muts) => {
+      for (const m of muts) m.addedNodes.forEach((n) => {
+        if (n.nodeType !== 1) return;
+        const el = n as Element;
+        if (el.matches('script[type="application/ld+json"]')) strip(el.parentNode || document);
+        else strip(el);
+      });
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    return () => obs.disconnect();
   }, [allowed]);
 
   const carouselEl = (
