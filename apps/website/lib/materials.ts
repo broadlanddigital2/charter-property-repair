@@ -20,7 +20,7 @@ const features = [
     img: "mh-combinations",
     alt: "Stone-effect floor tile, pink wall tiles, a white door sample and two brushed steel handles laid out together",
     title: "Thousands of combinations",
-    text: "Put flooring, tiles, doors, worktops and handles together to see how they work as one room.",
+    text: "Put flooring, tiles, doors and handles together to see how they work as one room.",
   },
   {
     img: "mh-flooring",

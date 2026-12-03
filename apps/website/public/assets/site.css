@@ -183,6 +183,7 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 .address-pick[hidden]{display:none}
 /* Materials hub */
 .mh-hero>img{object-position:center 40%}
+.detail-split img{height:auto}
 .mh-quote{background:#29232f;color:#fff;padding:70px 0}.mh-quote blockquote{margin:0;max-width:900px}.mh-quote blockquote p{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.35;letter-spacing:-.02em;font-weight:600;margin:0 0 18px}.mh-quote-by{color:#cdb6e2;font-weight:700;font-size:.9rem;margin:0}
 .mh-features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.mh-feature{background:#fff;border:1px solid #e3dce9;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.mh-feature img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.mh-feature div{padding:20px 22px 24px}.mh-feature h3{font-size:1.3rem}.mh-feature p{color:#625c68;margin:0}
 .mh-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.mh-strip figure{margin:0}.mh-strip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.mh-gallery{margin-top:10px}
