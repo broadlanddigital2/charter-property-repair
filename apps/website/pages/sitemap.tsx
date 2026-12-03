@@ -17,7 +17,7 @@ const MAIN =
   `<p>Every page on our website in one place.</p></div></section>` +
   `<section class="section"><div class="wrap"><div class="sitemap-grid">` +
   `<div class="sitemap-col"><h2>Main pages</h2><ul>` +
-  `<li><a href="/">Home</a></li><li><a href="/services/">Our services</a></li><li><a href="/contact/">Contact us</a></li>` +
+  `<li><a href="/">Home</a></li><li><a href="/services/">Our services</a></li><li><a href="/materials-hub/">Materials hub</a></li><li><a href="/contact/">Contact us</a></li>` +
   `<li><a href="/customer-portal">Customer portal</a></li></ul></div>` +
   group("insurance") +
   group("maintenance") +
