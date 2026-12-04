@@ -190,3 +190,5 @@ header{background:#fff}.nav{min-height:123px}.brand img{display:block;width:108p
 .mh-pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.mh-pair h3{font-size:1.2rem;margin-bottom:14px}.mh-ba{gap:10px}.mh-ba img{aspect-ratio:3/4}.mh-ba figcaption{top:10px;left:10px;font-size:.66rem;padding:5px 10px}
 @media(max-width:1000px){.mh-features{grid-template-columns:repeat(2,1fr)}.mh-pairs{grid-template-columns:1fr;max-width:620px}}
 @media(max-width:650px){.mh-features,.mh-strip,.mh-pairs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;margin-right:-32px;padding-right:32px}.mh-feature,.mh-strip figure,.mh-pair{flex:0 0 82%;scroll-snap-align:start}.mh-pairs{max-width:none}.mh-ba{grid-template-columns:1fr 1fr}.mh-quote{padding:50px 0}}
+.mh-ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mh-ba figure{min-width:0}.mh-ba img{width:100%}
+@media(max-width:650px){.mh-pair{flex-basis:88%}.mh-ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}}
