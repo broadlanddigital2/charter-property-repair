@@ -19,6 +19,13 @@
   "observability": { "enabled": true },
   // Live site (canonical: charterpropertyrepairs.co.uk; www redirects): built with NEXT_PUBLIC_SITE_ENV=production, deployed with `wrangler deploy --env production`.
   "env": {
+    // Dev site for reviewing changes before they go live: deployed from the `dev` branch, never indexed.
+    "dev": {
+      "name": "cpr-website-dev",
+      "routes": [
+        { "pattern": "charter-dev.broadlanddigital.co.uk", "custom_domain": true }
+      ]
+    },
     "production": {
       "name": "cpr-website",
       "routes": [
